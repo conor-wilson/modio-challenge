@@ -18,4 +18,4 @@ setup-db:
 
 # Curl the List Games endpoint of the REST application
 list-games:
-	curl http://localhost:8000/api/games -H "x-api-key: test-api-key-value"
+	curl http://localhost:8000/api/games -H "x-api-key: test-api-key-1"

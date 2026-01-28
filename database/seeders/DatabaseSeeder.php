@@ -12,11 +12,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        
+        /* 
+        User seeds 
+        */
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        # Ten random test users
+        \App\Models\User::factory(10)->create();
+
+        # One specific test user
+        $testUser = \App\Models\User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+        ]);
+
+
+        /* 
+        API Key seeds 
+        */
+        
+        \App\Models\ApiKey::factory()->create([
+            'user_id' => $testUser->id,
+            'key_hash' => hash('sha256', 'test-api-key-1'),
+        ]);
     }
 }
