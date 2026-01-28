@@ -8,7 +8,8 @@ One branch for each "Sprint", merged into the main branch using a single PR:
   - Add this doc and any other docs that make sense
   - This should only be merged in when I have been able to run the API in it's initial state. 
 - **PR 1 (Sprint 1):** Authentication Implementation:
-  - Implementing OAuth2 using `laravel/passport` (I may as well go all out)
+  - Implementing simple authentication using API-Key
+  - I'll come back to implement OAuth2 at the end if I have time.
   - See [README.md](../README.md)
 - **PR 2 (Sprint 2):** Games CRUD
   - Implementing CRUD endpoints for the `game` resource.
@@ -17,6 +18,7 @@ One branch for each "Sprint", merged into the main branch using a single PR:
   - Implementing CRUD endpoints for the `mod` resource.
   - See [README.md](../README.md)
 - **PR 4**: Follow-Up Changes
+  - If time permits, go back and implement OAuth2. 
   - Do a final sweep of the code as it currently stands.
   - Add any extra test cases that might make sense. 
   - Do a bit of manual testing.
