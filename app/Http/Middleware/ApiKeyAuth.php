@@ -25,11 +25,9 @@ class ApiKeyAuth
         $hashedKey = hash('sha256', $rawKey);
 
         # Validate the hashed key
-        $validApiKeys = [
-            hash('sha256', 'test-api-key-value') # TODO: This should be stored in a database.
-        ];
-        if (!in_array($hashedKey, $validApiKeys, true)) {
-            return response()->json(['message' => 'Invalid API key'], Response::HTTP_UNAUTHORIZED);
+        $apiKey = \App\Models\ApiKey::where('key_hash', $hashedKey)->first();
+        if (!$apiKey) {
+            return response()-> json(['message' => 'Invalid API key'], Response::HTTP_UNAUTHORIZED);
         }
 
         # Authorize the request
