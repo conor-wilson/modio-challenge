@@ -1,0 +1,4 @@
+- No `app/Http/Middleware/Requests` 
+- No `app/Policies`
+- No individual factory files.
+- No individual seeder files. 

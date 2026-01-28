@@ -27,7 +27,9 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Indicate that the model's email address should be unverified. 
+     * 
+     * TODO: Unverified?? Shouldn't we be verifying this??
      */
     public function unverified(): static
     {

@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 
+# TODO: Use this to implement OAuth2 authentication.
+
 class Authenticate extends Middleware
 {
     /**
