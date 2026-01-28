@@ -12,6 +12,7 @@ setup-env:
 
 # Setup the database
 setup-db:
+	php artisan migrate:reset
 	php artisan migrate
 	php artisan db:seed
 
