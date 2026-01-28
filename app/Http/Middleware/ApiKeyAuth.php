@@ -18,7 +18,7 @@ class ApiKeyAuth
         # Obtain the raw API key
         $rawKey = $request->header('X-API-KEY');
         if (empty($rawKey)) {
-            return response()-> json(['message' => 'API key missing'], Response::HTTP_UNAUTHORIZED);
+            return response()->json(['message' => 'API key missing'], Response::HTTP_UNAUTHORIZED);
         }
 
         # Hash the raw key
@@ -27,8 +27,13 @@ class ApiKeyAuth
         # Validate the hashed key
         $apiKey = \App\Models\ApiKey::where('key_hash', $hashedKey)->first();
         if (!$apiKey) {
-            return response()-> json(['message' => 'Invalid API key'], Response::HTTP_UNAUTHORIZED);
+            return response()->json(['message' => 'Invalid API key'], Response::HTTP_UNAUTHORIZED);
         }
+
+        # Set the authenticated user
+        $request->setUserResolver(function () use ($apiKey) {
+            return $apiKey->user;
+        });
 
         # Authorize the request
         return $next($request);
