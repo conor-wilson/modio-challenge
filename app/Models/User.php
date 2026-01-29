@@ -61,4 +61,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Game::class);
     }
+
+    /**
+     * Get the mods for the user.
+     * 
+     * @return HasMany
+     */
+    public function mods(): HasMany
+    {
+        return $this->hasMany(Mod::class);
+    }
 }
