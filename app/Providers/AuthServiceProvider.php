@@ -14,6 +14,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         \App\Models\Game::class => \App\Policies\GamePolicy::class,
+        \App\Models\Mod::class => \App\Policies\ModPolicy::class,
     ];
 
     /**

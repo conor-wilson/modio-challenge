@@ -12,7 +12,7 @@ class GamePolicy
      */
     public function viewAny(User $user): bool
     {
-        return true; # From the requirements: "Any user can read/view a game.
+        return true; # From the requirements: "Any user can read/view a game."
     }
 
     /**
@@ -20,7 +20,7 @@ class GamePolicy
      */
     public function view(User $user, Game $game): bool
     {
-        return true; # From the requirements: "Any user can read/view a game.
+        return true; # From the requirements: "Any user can read/view a game."
     }
 
     /**
@@ -28,7 +28,7 @@ class GamePolicy
      */
     public function create(User $user): bool
     {
-        return true; # From the requirements: "Any user must be able to create a game.
+        return true; # From the requirements: "Any user must be able to create a game."
     }
 
     /**
@@ -36,7 +36,7 @@ class GamePolicy
      */
     public function update(User $user, Game $game): bool
     {
-        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it.
+        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it."
     }
 
     /**
@@ -44,7 +44,7 @@ class GamePolicy
      */
     public function delete(User $user, Game $game): bool
     {
-        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it.
+        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it."
     }
 
     /**
@@ -52,7 +52,7 @@ class GamePolicy
      */
     public function restore(User $user, Game $game): bool
     {
-        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it.
+        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it."
     }
 
     /**
@@ -60,6 +60,6 @@ class GamePolicy
      */
     public function forceDelete(User $user, Game $game): bool
     {
-        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it.
+        return $game->user_id == $user->id; # From the requirements: "Only the creator of the game can update or delete it."
     }
 }
