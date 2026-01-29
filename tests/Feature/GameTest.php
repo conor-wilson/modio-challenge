@@ -2,16 +2,26 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Response;
 use Tests\TestCase;
 
 class GameTest extends TestCase
 {
+    use RefreshDatabase; # This trait ensures the database is reset for each test
+
     public function testBrowseSucceeds(): void
     {
-        // todo update this test to assert that a paginated response was given
-        //  in order for this test to pass, you will need to seed at least 1 game
+        // Create a user and API key for authentication
+        $user = \App\Models\User::factory()->create();
+        \App\Models\ApiKey::create([
+            'user_id' => $user->id,
+            'key_hash' => hash('sha256', 'test-api-key-1'),
+        ]);
+
+        // Seed 3 games for the paginated response
+        \App\Models\Game::factory()->count(3)->create();
+
         $this
             ->get(
                 uri: 'api/games',
@@ -19,17 +29,33 @@ class GameTest extends TestCase
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
-                'id',
-                'name',
-                'user_id',
-                'created_at',
-                'updated_at'
-            ]);
+                'current_page',
+                'data' => [
+                    '*' => [
+                        'id',
+                        'name',
+                        'user_id',
+                        'created_at',
+                        'updated_at'
+                    ]
+                ],
+                'first_page_url',
+                'from',
+                'last_page',
+                'last_page_url',
+                'links',
+                'next_page_url',
+                'path',
+                'per_page',
+                'prev_page_url',
+                'to',
+                'total'
+            ])
+            ->assertJsonCount(3, 'data');
     }
 
     public function testCreateSucceedsWhileAuthenticated(): void
     {
-
         $this
             ->post(
                 uri: 'api/games',
