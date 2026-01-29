@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
+
         /* 
         User seeds 
         */
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         /* 
         API Key seeds 
         */
-        
+
         \App\Models\ApiKey::factory()->create([
             'user_id' => $testUser->id,
             'key_hash' => hash('sha256', 'test-api-key-1'),
@@ -44,10 +44,33 @@ class DatabaseSeeder extends Seeder
         \App\Models\Game::factory(10)->create();
 
         # One specific test game
-        \App\Models\Game::factory()->create([
+        $testGame = \App\Models\Game::factory()->create([
             'user_id' => $testUser->id,
             'name' => 'Test Game 1',
         ]);
-            
+
+        /*
+        Mod seeds 
+        */
+
+        # Ten random mods
+        \App\Models\Mod::factory(10)->create();
+
+        # Three specific test mods
+        \App\Models\Mod::factory()->create([
+            'user_id' => $testUser->id,
+            'game_id' => $testGame->id,
+            'name' => 'Test Mod 1',
+        ]);
+        \App\Models\Mod::factory()->create([
+            'user_id' => $testUser->id,
+            'game_id' => $testGame->id,
+            'name' => 'Test Mod 2',
+        ]);
+        \App\Models\Mod::factory()->create([
+            'user_id' => $testUser->id,
+            'game_id' => $testGame->id,
+            'name' => 'Test Mod 3',
+        ]);
     }
 }

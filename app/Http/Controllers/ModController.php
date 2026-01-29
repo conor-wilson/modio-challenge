@@ -15,11 +15,17 @@ class ModController implements ModControllerInterface
 
     public function __construct(ModService $modService)
     {
+        $this->modService = $modService;
     }
 
     public function browse(Request $request, Game $game): JsonResponse
     {
-        // TODO: Implement browse() method.
+        $mods = $this->modService->browse(
+            $game,
+            (int) $request->get("page_size", 10)
+        );
+
+        return response()->json($mods);
     }
 
     /**
