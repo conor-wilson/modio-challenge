@@ -10,8 +10,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 # TODO: We could be validating the request data more.
+# TODO: Should we always authorize these actions? That way changes to policies are always respected.
 
-class ModController implements ModControllerInterface
+class ModController extends Controller implements ModControllerInterface
 {
     private $modService;
 
@@ -55,7 +56,17 @@ class ModController implements ModControllerInterface
 
     public function update(Request $request, Game $game, Mod $mod): JsonResponse
     {
-        // TODO: Implement update() method.
+        # Confirm correct Authorization
+        $this->authorize('update', $mod);
+
+        # Update the mod
+        $updatedMod = $this->modService->update(
+            $mod,
+            $request->only(['name'])
+        );
+
+        # Response
+        return response()->json($updatedMod);
     }
 
     public function delete(Request $request, Game $game, Mod $mod): JsonResponse
