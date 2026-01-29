@@ -18,9 +18,11 @@ class GameService
      * 
      * @return null
      */
-    public function browse(): LengthAwarePaginator {
-        # TODO
-        return null;
+    public function browse(int $perPage): LengthAwarePaginator
+    {
+        return Game::query()
+            ->orderByDesc("created_at")
+            ->paginate($perPage);
     }
 
     /**
@@ -28,7 +30,8 @@ class GameService
      * 
      * @return Game
      */
-    public function create(): Game {
+    public function create(): Game
+    {
         # TODO
         return new Game();
     }
@@ -39,7 +42,8 @@ class GameService
      * @param Game $game
      * @return Game
      */
-    public function read(Game $game): Game {
+    public function read(Game $game): Game
+    {
         # TODO
         return $game;
     }
@@ -50,7 +54,8 @@ class GameService
      * @param Game $game
      * @return Game
      */
-    public function update(Game $game): Game {
+    public function update(Game $game): Game
+    {
         # TODO
         return $game;
     }
@@ -61,7 +66,8 @@ class GameService
      * @param Game $game
      * @return Game
      */
-    public function delete(Game $game): Game {
+    public function delete(Game $game): Game
+    {
         # TODO
         return $game;
     }

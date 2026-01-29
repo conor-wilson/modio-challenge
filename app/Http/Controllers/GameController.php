@@ -19,7 +19,11 @@ class GameController extends Controller implements GameControllerInterface
 
     public function browse(Request $request): JsonResponse
     {
-        // TODO: Implement browse() method.
+        $games = $this->gameService->browse(
+            perPage: (int) $request->get('page_size', 10)
+        );
+
+        return response()->json($games);
     }
 
     public function create(Request $request): JsonResponse
