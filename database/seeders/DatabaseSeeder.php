@@ -35,5 +35,19 @@ class DatabaseSeeder extends Seeder
             'user_id' => $testUser->id,
             'key_hash' => hash('sha256', 'test-api-key-1'),
         ]);
+
+        /*
+        Game seeds 
+        */
+
+        # Ten random games
+        \App\Models\Game::factory(10)->create();
+
+        # One specific test game
+        \App\Models\Game::factory()->create([
+            'user_id' => $testUser->id,
+            'name' => 'Test Game 1',
+        ]);
+            
     }
 }

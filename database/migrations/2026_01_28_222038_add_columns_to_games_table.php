@@ -24,8 +24,8 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('games', function (Blueprint $table) {
-            $table->dropIndex(['user_id', 'name']);
             $table->dropForeign(['user_id']);
+            $table->dropIndex(['user_id', 'name']);
             $table->dropColumn('name');
         });
     }
