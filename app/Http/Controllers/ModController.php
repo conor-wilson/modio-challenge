@@ -50,7 +50,7 @@ class ModController implements ModControllerInterface
 
     public function read(Request $request, Game $game, Mod $mod): JsonResponse
     {
-        // TODO: Implement read() method.
+        return response()->json($mod);
     }
 
     public function update(Request $request, Game $game, Mod $mod): JsonResponse

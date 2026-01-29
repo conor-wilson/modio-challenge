@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Game;
+use App\Models\Mod;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
 use Symfony\Component\HttpFoundation\Response;
@@ -11,14 +13,16 @@ class ModBelongsToGame extends Middleware
 {
     public function handle($request, \Closure $next, ...$guards): Response
     {
-        # Check for mod route param
-        $mod = $request->route()->parameter('mod');
+        # Get the mod via the route param
+        $modId = $request->route()->parameter('mod');
+        $mod = Mod::find($modId);
         if (!$mod) {
             return response()->json(['message' => 'Mod not found'], Response::HTTP_NOT_FOUND);
-        } 
+        }
 
-        # Check for game route param
-        $game = $request->route()->parameter('game');
+        # Get the game via the route param
+        $gameId = $request->route()->parameter('game');
+        $game = Game::find($gameId);
         if (!$game) {
             return response()->json(['message' => 'Game not found'], Response::HTTP_NOT_FOUND);
         }
