@@ -16,9 +16,7 @@ class ModTest extends TestCase
 
     public function testBrowseSucceeds(): void
     {
-        // todo update this test to assert that a paginated response was given.
-        //  in order for this test to pass, you will need to seed at least 1 game
-        //  and 1 mod
+        // Obtain a random game and it's most recently created mod
         $game = Game::inRandomOrder()->first();
         $mod = Mod::query()->where('game_id', '=', $game->id)->first();
 
@@ -29,18 +27,32 @@ class ModTest extends TestCase
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
-                'id',
-                'name',
-                'game_id',
-                'user_id',
-                'created_at',
-                'updated_at'
+                'current_page',
+                'data' => [
+                    '*' => [
+                        'id',
+                        'name',
+                        'game_id',
+                        'user_id',
+                        'created_at',
+                        'updated_at'
+                    ]
+                ],
+                'first_page_url',
+                'from',
+                'last_page',
+                'last_page_url',
+                'links',
+                'next_page_url',
+                'path',
+                'per_page',
+                'prev_page_url',
+                'to',
+                'total',
             ])
-            ->assertJsonFragment([
-                'id' => $mod->id
-                // todo assert game is valid
-                // todo assert user is valid
-            ]);
+            ->assertJsonPath('data.0.id', $mod->id)
+            ->assertJsonPath('data.0.game_id', $game->id) # Validates that the first mod returned belongs to the correct game
+            ->assertJsonPath('data.0.user_id', $mod->user_id); # Validates that the first mod returned belongs to the correct user
     }
 
     public function testCreateSucceedsWhileAuthenticated(): void
