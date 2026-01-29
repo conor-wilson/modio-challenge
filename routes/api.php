@@ -20,6 +20,7 @@ Route::middleware('auth.api.key')->group(function () {
     // Games
     Route::get('/games', [GameController::class, 'browse']);
     Route::post('/games', [GameController::class, 'create']);
+    Route::delete('/games/{game}', [GameController::class, 'delete']);
 });
 
 // TODO: Return to this at the end and assess if it's required. 

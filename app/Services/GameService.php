@@ -69,9 +69,8 @@ class GameService
      * @param Game $game
      * @return Game
      */
-    public function delete(Game $game): Game
+    public function delete(Game $game): void
     {
-        # TODO
-        return $game;
+        $game->delete();
     }
 }

@@ -49,6 +49,10 @@ class GameController extends Controller implements GameControllerInterface
 
     public function delete(Request $request, Game $game): JsonResponse
     {
-        // TODO: Implement delete() method.
+        # TODO: We should authorize the delete here
+
+        # Delete the Game
+        $this->gameService->delete(game: $game);
+        return response()->json([], 200);
     }
 }
