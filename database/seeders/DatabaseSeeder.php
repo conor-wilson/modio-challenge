@@ -5,7 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-# TODOL: Add authorization keys for each seeded user.
+# TODO: Add authorization keys for each seeded user.
 
 class DatabaseSeeder extends Seeder
 {
