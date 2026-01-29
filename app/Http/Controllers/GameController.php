@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Services\GameService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class GameController extends Controller implements GameControllerInterface
 {
@@ -28,7 +29,12 @@ class GameController extends Controller implements GameControllerInterface
 
     public function create(Request $request): JsonResponse
     {
-        // TODO: Implement create() method.
+        $game = $this->gameService->create(
+            user: $request->user(),
+            data: $request->only(['name'])
+        );
+
+        return response()->json($game, 200);
     }
 
     public function read(Request $request, Game $game): JsonResponse

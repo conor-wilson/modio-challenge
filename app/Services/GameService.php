@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\User;
 use App\Models\Game;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -30,10 +31,12 @@ class GameService
      * 
      * @return Game
      */
-    public function create(): Game
+    public function create(User $user, array $data): Game
     {
-        # TODO
-        return new Game();
+        return Game::create([
+            'user_id' => $user->id,
+            'name' => $data['name'],
+        ]);
     }
 
     /**
