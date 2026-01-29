@@ -5,6 +5,9 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+# TODO: Make this a bit better. Currently we create a new user and game for each mod, we should probably
+#   create a set of users and games first, then assign mods to those.
+
 class DatabaseSeeder extends Seeder
 {
     /**

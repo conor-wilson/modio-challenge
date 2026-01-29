@@ -8,6 +8,7 @@ use App\Models\Mod;
 use App\Services\ModService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Response;
 
 # TODO: We could be validating the request data more.
 # TODO: Should we always authorize these actions? That way changes to policies are always respected.
@@ -71,6 +72,13 @@ class ModController extends Controller implements ModControllerInterface
 
     public function delete(Request $request, Game $game, Mod $mod): JsonResponse
     {
-        // TODO: Implement delete() method.
+        # Confirm correct Authorization
+        $this->authorize('delete', $mod);
+
+        # Delete the mod
+        $this->modService->delete($mod);
+
+        # Response
+        return response()->json(null, 200);
     }
 }
