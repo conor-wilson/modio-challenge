@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 class Game extends Model
@@ -31,5 +32,13 @@ class Game extends Model
         return $this->belongsTo(User::class);
     }
 
-    # TODO: Add relationships to mods
+    /**
+     * Get the mods for the game.
+     * 
+     * @return HasMany
+     */
+    public function mods(): HasMany
+    {
+        return $this->hasMany(Mod::class);
+    }
 }

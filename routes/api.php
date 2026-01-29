@@ -22,6 +22,19 @@ Route::middleware('auth.api.key')->group(function () {
     Route::get('/games/{game}', [GameController::class, 'read']);
     Route::put('/games/{game}', [GameController::class, 'update']);
     Route::delete('/games/{game}', [GameController::class, 'delete']);
+
+    // Mods
+    Route::prefix('/games/{game}')->group(function () {
+
+        Route::get('/mods', [\App\Http\Controllers\ModController::class, 'browse']);
+        Route::post('/mods', [\App\Http\Controllers\ModController::class, 'create']);
+
+        Route::middleware('mod.belongs.to.game')->group(function () {
+            Route::get('/mods/{mod}', [\App\Http\Controllers\ModController::class, 'read']);
+            Route::put('/mods/{mod}', [\App\Http\Controllers\ModController::class, 'update']);
+            Route::delete('/mods/{mod}', [\App\Http\Controllers\ModController::class, 'delete']);
+        });
+    });
 });
 
 // TODO: Return to this at the end and assess if it's required. 

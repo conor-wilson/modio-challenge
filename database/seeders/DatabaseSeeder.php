@@ -5,6 +5,8 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+# TODO: Add authorization keys for each seeded user.
+
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -12,13 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
         /* 
         User seeds 
         */
-
-        # Ten random test users
-        \App\Models\User::factory(10)->create();
 
         # One specific test user
         $testUser = \App\Models\User::factory()->create([
@@ -26,11 +24,14 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        # Ten random test users
+        $randomUsers = \App\Models\User::factory()->count(10)->create();
+        $allUsers = $randomUsers->push($testUser);
 
         /* 
         API Key seeds 
         */
-        
+
         \App\Models\ApiKey::factory()->create([
             'user_id' => $testUser->id,
             'key_hash' => hash('sha256', 'test-api-key-1'),
@@ -40,14 +41,46 @@ class DatabaseSeeder extends Seeder
         Game seeds 
         */
 
-        # Ten random games
-        \App\Models\Game::factory(10)->create();
-
         # One specific test game
-        \App\Models\Game::factory()->create([
-            'user_id' => $testUser->id,
-            'name' => 'Test Game 1',
-        ]);
-            
+        $testGame = \App\Models\Game::factory()
+            ->forUser($testUser)
+            ->create([
+                'name' => 'Test Game 1',
+            ]);
+
+        # Ten random games - distribute them among all users
+        $randomGames = \App\Models\Game::factory()->count(10)->create(
+            fn() => ['user_id' => $allUsers->random()->id]
+        );
+        $allGames = $randomGames->push($testGame);
+
+        /*
+        Mod seeds 
+        */
+
+        # One specific test mod for the test game
+        \App\Models\Mod::factory()
+            ->forUser($testUser)
+            ->forGame($testGame)
+            ->create([
+                'name' => 'Test Mod 1',
+            ]);
+
+        # Ensure every game has at least one mod
+        $allGames->each(
+            fn($game) =>
+            \App\Models\Mod::factory()
+                ->forUser($allUsers->random())
+                ->forGame($game)
+                ->create()
+        );
+
+        # Add some additional random mods
+        \App\Models\Mod::factory()->count(10)->create(
+            fn() => [
+                'user_id' => $allUsers->random()->id,
+                'game_id' => $allGames->random()->id,
+            ]
+        );
     }
 }

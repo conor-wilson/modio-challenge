@@ -42,6 +42,32 @@ api-update-game:
 api-delete-game:
 	curl -X DELETE http://localhost:8000/api/games/$(ID) -H "x-api-key: test-api-key-1"
 
+# Curl the Browse Mods endpoint of the REST application
+api-browse-mods:
+	curl http://localhost:8000/api/games/$(GAME_ID)/mods -H "x-api-key: test-api-key-1"
+
+# Curl the Create Mod endpoint of the REST application
+api-create-mod:
+	curl -X POST http://localhost:8000/api/games/$(GAME_ID)/mods \
+	-H "x-api-key: test-api-key-1" \
+	-H "Content-Type: application/json" \
+	-d '{"name": "Ultimate Mod"}'
+
+# Curl the Read Mod endpoint of the REST application
+api-read-mod:
+	curl http://localhost:8000/api/games/$(GAME_ID)/mods/$(ID) -H "x-api-key: test-api-key-1"
+
+# Curl the Update Mod endpoint of the REST application
+api-update-mod:
+	curl -X PUT http://localhost:8000/api/games/$(GAME_ID)/mods/$(ID) \
+	-H "x-api-key: test-api-key-1" \
+	-H "Content-Type: application/json" \
+	-d '{"name": "Super Ultimate Mod"}'
+
+# Curl the Delete Mod endpoint of the REST application
+api-delete-mod:
+	curl -X DELETE http://localhost:8000/api/games/$(GAME_ID)/mods/$(ID) -H "x-api-key: test-api-key-1"
+
 # Run the test suite
 test-all:
 	php artisan test
@@ -49,3 +75,7 @@ test-all:
 # Run the game feature tests
 test-games:
 	php artisan test --filter GameTest
+
+# Run the mod feature tests
+test-mods:
+	php artisan test --filter ModTest
