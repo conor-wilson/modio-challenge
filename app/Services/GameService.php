@@ -8,15 +8,13 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * GameService
- *
- * @todo Fill this class with business logic relating to games, the service layer is responsible for solving
- *   the problems and producing the result.
  */
 class GameService
 {
     /**
      * Browse games.
      * 
+     * @param int $perPage
      * @return null
      */
     public function browse(int $perPage): LengthAwarePaginator
@@ -29,6 +27,8 @@ class GameService
     /**
      * Create a game.
      * 
+     * @param User $user
+     * @param array $data
      * @return Game
      */
     public function create(User $user, array $data): Game
@@ -43,6 +43,7 @@ class GameService
      * Update a game.
      * 
      * @param Game $game
+     * @param array $data
      * @return Game
      */
     public function update(Game $game, array $data): Game
@@ -57,7 +58,7 @@ class GameService
      * Delete a game.
      * 
      * @param Game $game
-     * @return Game
+     * @return void
      */
     public function delete(Game $game): void
     {
