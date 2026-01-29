@@ -47,7 +47,7 @@ class ModController extends Controller implements ModControllerInterface
             data: $request->only(['name'])
         );
 
-        return response()->json($mod);
+        return response()->json($mod, Response::HTTP_CREATED);
     }
 
     public function read(Request $request, Game $game, Mod $mod): JsonResponse
