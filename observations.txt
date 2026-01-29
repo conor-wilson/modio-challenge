@@ -7,3 +7,5 @@
 - All the tests search for endpoints without the `api` prefix (ie: `games` rather than `api/games`), even though `RouteServiceProvider` has been configured to prefix everything with `api`. I have elected to change the tests rather than removing the prefix from the application, as research seems to indicate that the `api` prefix is convention.
 - The example password in the User factory was an already hashed string, even though it is hash-cast in the mode. This caused errors in tests because the hash could not be validated (due to laravel's more minimal hash validation when running tests compared to full hashing context). This meant that I elected to change how the passwords were being generated. 
 - There seems to be some deprecated features accessed in database.php. This is caused by my upgrading of the project to the latest version of PHP. Usually I would fix this and replace the deprecated calls to their modern replacements, but since this is an assessment, I don't want to risk this project not working on legacy versions of PHP. Therefore, I will leave it as it is. 
+
+# TODO: The read endpoint seems to default to ID=1 if the ID isn't provided. 
