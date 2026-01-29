@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Game;
+use Illuminate\Pagination\LengthAwarePaginator;
+
 /**
  * GameService
  *
@@ -10,5 +13,56 @@ namespace App\Services;
  */
 class GameService
 {
+    /**
+     * Browse games.
+     * 
+     * @return null
+     */
+    public function browse(): LengthAwarePaginator {
+        # TODO
+        return null;
+    }
 
+    /**
+     * Create a game.
+     * 
+     * @return Game
+     */
+    public function create(): Game {
+        # TODO
+        return new Game();
+    }
+
+    /**
+     * Read a game.
+     * 
+     * @param Game $game
+     * @return Game
+     */
+    public function read(Game $game): Game {
+        # TODO
+        return $game;
+    }
+
+    /**
+     * Update a game.
+     * 
+     * @param Game $game
+     * @return Game
+     */
+    public function update(Game $game): Game {
+        # TODO
+        return $game;
+    }
+
+    /**
+     * Delete a game.
+     * 
+     * @param Game $game
+     * @return Game
+     */
+    public function delete(Game $game): Game {
+        # TODO
+        return $game;
+    }
 }

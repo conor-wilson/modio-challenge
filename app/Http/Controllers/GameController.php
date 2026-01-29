@@ -14,6 +14,7 @@ class GameController extends Controller implements GameControllerInterface
 
     public function __construct(GameService $gameService)
     {
+        $this->gameService = $gameService;
     }
 
     public function browse(Request $request): JsonResponse
