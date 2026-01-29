@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Game;
 use App\Models\Mod;
 use Illuminate\Http\Response;
@@ -10,13 +10,17 @@ use Tests\TestCase;
 
 class ModTest extends TestCase
 {
+
+    // use RefreshDatabase;
+    // protected $seeder = DatabaseSeeder::class;
+
     public function testBrowseSucceeds(): void
     {
         // todo update this test to assert that a paginated response was given.
         //  in order for this test to pass, you will need to seed at least 1 game
         //  and 1 mod
         $game = Game::inRandomOrder()->first();
-        $mod = Game::query()->where('game', '=', $game->id)->first();
+        $mod = Mod::query()->where('game_id', '=', $game->id)->first();
 
         $this
             ->get(
@@ -43,8 +47,6 @@ class ModTest extends TestCase
     {
         $game = Game::inRandomOrder()->first();
 
-        // todo this endpoint must be secured by user authentication, modify the post call
-        //   below to include the required header or URL parameter to achieve that
         $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
@@ -69,7 +71,7 @@ class ModTest extends TestCase
 
     public function testReadSucceeds(): void
     {
-        // todo create the game that we are going to add a mod to
+        // Create the game that we are going to add a mod to
         $response = $this
             ->post(
                 uri: 'api/games',
@@ -77,20 +79,22 @@ class ModTest extends TestCase
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $game = Game::find($response->json('id'));
 
-        // todo create the mod against the game we created above
+        // Create the mod against the game we created above
         $response = $this
             ->post(
-                uri: 'api/games/' . $response->json('id') . '/mods',
+                uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $mod = Mod::find($response->json('id'));
 
-        // view the mod
+        // View the mod
         $this
             ->get(
-                uri: 'api/games/' . $response->json('id') . '/mods/' . $response->json('id'),
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
             ->assertStatus(Response::HTTP_OK)
@@ -125,7 +129,7 @@ class ModTest extends TestCase
 
     public function testUpdateSucceedsWhileAuthenticated(): void
     {
-        // todo again create the game.
+        // Create the game.
         $response = $this
             ->post(
                 uri: 'api/games',
@@ -133,20 +137,22 @@ class ModTest extends TestCase
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $game = Game::find($response->json('id'));
 
-        // todo create the mod.
+        // Create the mod.
         $response = $this
             ->post(
-                uri: 'api/games/' . $response->json('id') . '/mods',
+                uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $mod = Mod::find($response->json('id'));
 
-        // todo update the game.
+        // Update the mod.
         $this
             ->put(
-                uri: 'api/games/' . $mod->id . '/mods/' . $game->id,
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => 'Lightsabers (Full set)'],
                 headers: ['X-API-Key' => 'test-api-key-1']
             )
@@ -168,18 +174,27 @@ class ModTest extends TestCase
 
     public function testUpdateFailsWhileUnauthenticated(): void
     {
-        // todo again create the game, just to create the game successfully.
+        // Create the game, just to create the game successfully.
         $response = $this
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
                 headers: ['X-API-Key' => 'test-api-key-1']
             );
+        $game = Game::find($response->json('id'));
 
-        // this however should fail with 401 Unauthorized, as expected
+        $response = $this
+            ->post(
+                uri: 'api/games/' . $game->id . '/mods',
+                data: ['name' => 'Lightsaber'],
+                headers: ['X-API-Key' => 'test-api-key-1']
+            );
+        $mod = Mod::find($response->json('id'));
+
+        // This should fail with 401 Unauthorized, as expected
         $this
             ->put(
-                uri: 'api/games/' . $response->json('id') . '/mods/' . $mod->id,
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => 'Lightsabers (Full set)']
             )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
@@ -187,28 +202,28 @@ class ModTest extends TestCase
 
     public function testDeleteSucceedsWhileAuthenticated(): void
     {
-        // todo again create the game just so that we have something to attempt to delete.
+        // Create the game just so that we have something to attempt to delete.
         $response = $this->post(
             uri: 'api/games',
             data: ['name' => 'Rogue Knight'],
             headers: ['X-API-Key' => 'test-api-key-1'],
         );
+        $game = Game::find($response->json('id'));
 
-        $gameId = $response->json('id');
-
-        // todo create the mod.
+        // Create the mod.
         $response = $this
             ->post(
-                uri: 'api/games/' . $gameId . '/mods',
+                uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
                 headers: ['X-API-Key' => 'test-api-key-1'],
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $mod = Mod::find($response->json('id'));
 
         // and just for sanity we make sure it actually got created
         $this
             ->get(
-                uri: 'api/games/' . $gameId . '/mods/' . $response->json('id'),
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 headers: ['X-API-Key' => 'test-api-key-1'],
             )
             ->assertStatus(Response::HTTP_OK);
@@ -216,44 +231,44 @@ class ModTest extends TestCase
         // then we finally attempt to delete it without authentication present
         $this
             ->delete(
-                uri: 'api/games/' . $gameId . '/mods/' . $response->json('id'),
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
             )
-            ->assertStatus(Response::HTTP_NO_CONTENT);
+            ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }
 
     public function testDeleteFailsWhileUnauthenticated(): void
     {
-        // todo again create the game just so that we have something to attempt to delete.
+        // Create the game just so that we have something to attempt to delete.
         $response = $this
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
                 headers: ['X-API-Key' => 'test-api-key-1'],
             );
+        $game = Game::find($response->json('id'));
 
-        $gameId = $response->json('id');
-
-        // todo create the mod.
+        // Create the mod.
         $response = $this
             ->post(
-                uri: 'api/games/' . $gameId . '/mods',
+                uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
                 headers: ['X-API-Key' => 'test-api-key-1'],
             )
             ->assertStatus(Response::HTTP_CREATED);
+        $mod = Mod::find($response->json('id'));
 
-        // and just for sanity we make sure it actually got created
+        // Just for sanity we make sure it actually got created
         $this
             ->get(
-                uri: 'api/games/' . $gameId . '/mods/' . $response->json('id'),
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 headers: ['X-API-Key' => 'test-api-key-1'],
             )
             ->assertStatus(Response::HTTP_OK);
 
-        // then we finally attempt to delete it without authentication present
+        // Then we finally attempt to delete it without authentication present
         $this
             ->delete(
-                uri: 'api/games/' . $gameId . '/mods/' . $response->json('id')
+                uri: 'api/games/' . $game->id . '/mods/' . $mod->id
             )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }

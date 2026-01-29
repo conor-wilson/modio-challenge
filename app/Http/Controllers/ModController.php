@@ -8,7 +8,7 @@ use App\Models\Mod;
 use App\Services\ModService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Response;
+use Symfony\Component\HttpFoundation\Response;
 
 # TODO: We could be validating the request data more.
 # TODO: Should we always authorize these actions? That way changes to policies are always respected.
