@@ -31,9 +31,7 @@ class ApiKeyAuth
         }
 
         # Set the authenticated user
-        $request->setUserResolver(function () use ($apiKey) {
-            return $apiKey->user;
-        });
+        \Auth::setUser($apiKey->user);
 
         # Authorize the request
         return $next($request);

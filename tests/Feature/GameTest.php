@@ -2,39 +2,62 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Response;
 use Tests\TestCase;
 
+# TODO: Refactor the test API key to be a constant that can be accessed from somewhere.
+
 class GameTest extends TestCase
 {
+    # Seed the database before each test
+    use RefreshDatabase;
+    protected $seeder = DatabaseSeeder::class;
+
     public function testBrowseSucceeds(): void
     {
-        // todo update this test to assert that a paginated response was given
-        //  in order for this test to pass, you will need to seed at least 1 game
+
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->get('games')
+            ->get(
+                uri: 'api/games',
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
-                'id',
-                'name',
-                'user_id',
-                'created_at',
-                'updated_at'
-            ]);
+                'current_page',
+                'data' => [
+                    '*' => [
+                        'id',
+                        'name',
+                        'user_id',
+                        'created_at',
+                        'updated_at'
+                    ]
+                ],
+                'first_page_url',
+                'from',
+                'last_page',
+                'last_page_url',
+                'links',
+                'next_page_url',
+                'path',
+                'per_page',
+                'prev_page_url',
+                'to',
+                'total'
+            ])
+            ->assertJsonCount(10, 'data'); # There are 11 games seeded in the seeder, but we expect 10 per page in the response
     }
 
     public function testCreateSucceedsWhileAuthenticated(): void
     {
-        // todo this endpoint must be secured by user authentication, modify the post call
-        //   below to include the required header or URL parameter to achieve that
-
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ])
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_CREATED)
             ->assertJsonStructure([
                 'id',
@@ -50,16 +73,20 @@ class GameTest extends TestCase
 
     public function testReadSucceeds(): void
     {
-        // todo create the game that we are going to view
+        # Create a game first
         $response = $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ]);
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            );
 
+        # Read the game
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->get('games/' . $response->json('id'))
+            ->get(
+                uri: 'api/games/' . $response->json('id'),
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'id',
@@ -76,26 +103,30 @@ class GameTest extends TestCase
     public function testCreateFailsWhileUnauthenticated(): void
     {
         $this
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ])
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight']
+            )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }
 
     public function testUpdateSucceedsWhileAuthenticated(): void
     {
-        // todo again create the game.
+        # Create the game first
         $response = $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ]);
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            );
 
+        # Update the game
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->put('games/' . $response->json('id'), [
-                'name' => 'Rogue Knight Remastered'
-            ])
+            ->put(
+                uri: 'api/games/' . $response->json('id'),
+                data: ['name' => 'Rogue Knight Remastered'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'id',
@@ -111,34 +142,39 @@ class GameTest extends TestCase
 
     public function testUpdateFailsWhileUnauthenticated(): void
     {
-        // todo again create the game, just to create the game.
+        # Create the game first
         $response = $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ]);
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            );
 
-        // this however should fail with 401 Unauthorized, as expected
+        # Attempt to update the game while unauthenticated
         $this
-            ->put('games/' . $response->json('id'), [
-                'name' => 'Rogue Knight Remastered'
-            ])
+            ->put(
+                uri: 'api/games/' . $response->json('id'),
+                data: ['name' => 'Rogue Knight Remastered']
+            )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }
 
     public function testDeleteSucceedsWhileAuthenticated(): void
     {
-        // todo again create the game.
+        # Create the game first
         $response = $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ]);
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            );
 
-        // just to ensure the game actually exists
+        # Ensure the game actually exists
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->get('games/' . $response->json('id'))
+            ->get(
+                uri: 'api/games/' . $response->json('id'),
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'id',
@@ -151,25 +187,31 @@ class GameTest extends TestCase
                 'name' => 'Rogue Knight'
             ]);
 
+        # Delete the game
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->delete('games/' . $response->json('id'))
+            ->delete(
+                uri: 'api/games/' . $response->json('id'),
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_NO_CONTENT);
     }
 
     public function testDeleteFailsWhileUnauthenticated(): void
     {
-        // todo again create the game just so that we have something to attempt to delete.
+        # Create the game first
         $response = $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->post('games', [
-                'name' => 'Rogue Knight'
-            ]);
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            );
 
-        // and just for sanity we make sure it actually got created
+        # Ensure the game actually exists
         $this
-            ->withHeaders(['X-API-Key' => 'test-api-key-1'])
-            ->get('games/' . $response->json('id'))
+            ->get(
+                uri: 'api/games/' . $response->json('id'),
+                headers: ['X-API-Key' => 'test-api-key-1'],
+            )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'id',
@@ -180,9 +222,11 @@ class GameTest extends TestCase
                 'name' => 'Rogue Knight'
             ]);
 
-        // then we finally attempt to delete it without authentication present
+        # Attempt to delete the game while unauthenticated
         $this
-            ->delete('games/' . $response->json('id'))
+            ->delete(
+                uri: 'api/games/' . $response->json('id')
+            )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }
 }
