@@ -20,6 +20,7 @@ Route::middleware('auth.api.key')->group(function () {
     // Games
     Route::get('/games', [GameController::class, 'browse']);
     Route::post('/games', [GameController::class, 'create']);
+    Route::get('/games/{game}', [GameController::class, 'read']);
     Route::delete('/games/{game}', [GameController::class, 'delete']);
 });
 

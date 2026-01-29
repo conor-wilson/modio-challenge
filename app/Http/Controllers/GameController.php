@@ -39,7 +39,7 @@ class GameController extends Controller implements GameControllerInterface
 
     public function read(Request $request, Game $game): JsonResponse
     {
-        // TODO: Implement read() method.
+        return response()->json($game);
     }
 
     public function update(Request $request, Game $game): JsonResponse
