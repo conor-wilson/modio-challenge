@@ -4,3 +4,4 @@
 - No individual seeder files. 
 - No need for read() function in the service layer
 - Using only(['name']) appears to be convention rather than providing entire request data to service layer. This is sensible because it protects against malicious data injection. 
+- All the tests search for endpoints without the `api` prefix (ie: `games` rather than `api/games`), even though `RouteServiceProvider` has been configured to prefix everything with `api`. I have elected to change the tests rather than removing the prefix from the application, as research seems to indicate that the `api` prefix is convention.

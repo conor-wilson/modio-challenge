@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Services\GameService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class GameController extends Controller implements GameControllerInterface
 {
@@ -45,7 +46,7 @@ class GameController extends Controller implements GameControllerInterface
             data: $request->only(['name'])
         );
 
-        return response()->json($game, 200);
+        return response()->json($game, Response::HTTP_CREATED);
     }
 
     /**
@@ -79,7 +80,7 @@ class GameController extends Controller implements GameControllerInterface
         );
 
         # Response
-        return response()->json($updatedGame, 200);
+        return response()->json($updatedGame, Response::HTTP_OK);
     }
 
     /**
@@ -98,6 +99,6 @@ class GameController extends Controller implements GameControllerInterface
         $this->gameService->delete(game: $game);
 
         # Response
-        return response()->json([], 200);
+        return response()->json([], Response::HTTP_NO_CONTENT);
     }
 }
