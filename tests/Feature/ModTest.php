@@ -11,8 +11,8 @@ use Tests\TestCase;
 class ModTest extends TestCase
 {
 
-    // use RefreshDatabase;
-    // protected $seeder = DatabaseSeeder::class;
+    use RefreshDatabase;
+    protected $seeder = DatabaseSeeder::class;
 
     public function testBrowseSucceeds(): void
     {
@@ -75,9 +75,9 @@ class ModTest extends TestCase
                 'updated_at'
             ])
             ->assertJsonFragment([
-                'name' => 'Lightsaber'
-                // todo assert game is valid
-                // todo assert user is valid
+                'name' => 'Lightsaber',
+                'game_id' => $game->id,
+                'user_id' => 1, # The test user created in the seeder has ID 1 # TODO: This is brittle, find a better way
             ]);
     }
 
@@ -120,8 +120,8 @@ class ModTest extends TestCase
             ])
             ->assertJsonFragment([
                 'name' => 'Lightsaber',
-                // todo assert game is valid
-                // todo assert user is valid
+                'game_id' => $game->id,
+                'user_id' => $mod->user_id,
             ]);
 
 
@@ -178,9 +178,9 @@ class ModTest extends TestCase
                 'updated_at'
             ])
             ->assertJsonFragment([
-                'name' => 'Lightsabers (Full set)'
-                // todo assert game is valid
-                // todo assert user is valid
+                'name' => 'Lightsabers (Full set)',
+                'game_id' => $game->id,
+                'user_id' => $mod->user_id,
             ]);
     }
 

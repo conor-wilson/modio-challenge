@@ -20,15 +20,14 @@ class DatabaseSeeder extends Seeder
         User seeds 
         */
 
-        # Ten random test users
-        \App\Models\User::factory(10)->create();
-
         # One specific test user
         $testUser = \App\Models\User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
 
+        # Ten random test users
+        \App\Models\User::factory(10)->create();
 
         /* 
         API Key seeds 
@@ -43,21 +42,18 @@ class DatabaseSeeder extends Seeder
         Game seeds 
         */
 
-        # Ten random games
-        \App\Models\Game::factory(10)->create();
-
         # One specific test game
         $testGame = \App\Models\Game::factory()->create([
             'user_id' => $testUser->id,
             'name' => 'Test Game 1',
         ]);
 
+        # Ten random games
+        \App\Models\Game::factory(10)->create();
+
         /*
         Mod seeds 
         */
-
-        # Ten random mods
-        \App\Models\Mod::factory(10)->create();
 
         # Three specific test mods
         \App\Models\Mod::factory()->create([
@@ -75,5 +71,8 @@ class DatabaseSeeder extends Seeder
             'game_id' => $testGame->id,
             'name' => 'Test Mod 3',
         ]);
+
+        # Ten random mods
+        \App\Models\Mod::factory(10)->create();
     }
 }
