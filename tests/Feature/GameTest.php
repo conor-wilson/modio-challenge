@@ -2,25 +2,21 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Response;
 use Tests\TestCase;
 
+# TODO: Refactor the test API key to be a constant that can be accessed from somewhere.
+
 class GameTest extends TestCase
 {
-    use RefreshDatabase; # This trait ensures the database is reset for each test
+    # Seed the database before each test
+    use RefreshDatabase;
+    protected $seeder = DatabaseSeeder::class;
 
     public function testBrowseSucceeds(): void
     {
-        // Create a user and API key for authentication
-        $user = \App\Models\User::factory()->create();
-        \App\Models\ApiKey::create([
-            'user_id' => $user->id,
-            'key_hash' => hash('sha256', 'test-api-key-1'),
-        ]);
-
-        // Seed 3 games for the paginated response
-        \App\Models\Game::factory()->count(3)->create();
 
         $this
             ->get(
@@ -51,7 +47,7 @@ class GameTest extends TestCase
                 'to',
                 'total'
             ])
-            ->assertJsonCount(3, 'data');
+            ->assertJsonCount(10, 'data'); # There are 11 games seeded in the seeder, but we expect 10 per page in the response
     }
 
     public function testCreateSucceedsWhileAuthenticated(): void
