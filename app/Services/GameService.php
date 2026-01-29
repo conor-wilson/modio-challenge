@@ -40,26 +40,16 @@ class GameService
     }
 
     /**
-     * Read a game.
-     * 
-     * @param Game $game
-     * @return Game
-     */
-    public function read(Game $game): Game
-    {
-        # TODO
-        return $game;
-    }
-
-    /**
      * Update a game.
      * 
      * @param Game $game
      * @return Game
      */
-    public function update(Game $game): Game
+    public function update(Game $game, array $data): Game
     {
-        # TODO
+        $game->update([
+            'name' => $data['name'],
+        ]);
         return $game;
     }
 

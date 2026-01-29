@@ -2,3 +2,5 @@
 - No `app/Policies`
 - No individual factory files.
 - No individual seeder files. 
+- No need for read() function in the service layer
+- Using only(['name']) appears to be convention rather than providing entire request data to service layer. This is sensible because it protects against malicious data injection. 

@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\GameController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +20,7 @@ Route::middleware('auth.api.key')->group(function () {
     Route::get('/games', [GameController::class, 'browse']);
     Route::post('/games', [GameController::class, 'create']);
     Route::get('/games/{game}', [GameController::class, 'read']);
+    Route::put('/games/{game}', [GameController::class, 'update']);
     Route::delete('/games/{game}', [GameController::class, 'delete']);
 });
 

@@ -7,7 +7,6 @@ use App\Models\Game;
 use App\Services\GameService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 class GameController extends Controller implements GameControllerInterface
 {
@@ -18,6 +17,12 @@ class GameController extends Controller implements GameControllerInterface
         $this->gameService = $gameService;
     }
 
+    /**
+     * Browse games.
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
     public function browse(Request $request): JsonResponse
     {
         $games = $this->gameService->browse(
@@ -27,6 +32,12 @@ class GameController extends Controller implements GameControllerInterface
         return response()->json($games);
     }
 
+    /**
+     * Create a game.
+     * 
+     * @param Request $request
+     * @return JsonResponse
+     */
     public function create(Request $request): JsonResponse
     {
         $game = $this->gameService->create(
@@ -37,22 +48,54 @@ class GameController extends Controller implements GameControllerInterface
         return response()->json($game, 200);
     }
 
+    /**
+     * Read the content of a game.
+     * 
+     * @param Request $request
+     * @param Game $game
+     * @return JsonResponse
+     */
     public function read(Request $request, Game $game): JsonResponse
     {
         return response()->json($game);
     }
 
+    /**
+     * Update a game.
+     * 
+     * @param Request $request
+     * @param Game $game
+     * @return JsonResponse
+     */
     public function update(Request $request, Game $game): JsonResponse
     {
-        // TODO: Implement update() method.
+        # TODO: We should authorize the update here
+
+        # Update the Game
+        $updatedGame = $this->gameService->update(
+            game: $game,
+            data: $request->only(['name']),
+        );
+
+        # Response
+        return response()->json($updatedGame, 200);
     }
 
+    /**
+     * Delete a game.
+     * 
+     * @param Request $request
+     * @param Game $game
+     * @return JsonResponse
+     */
     public function delete(Request $request, Game $game): JsonResponse
     {
         # TODO: We should authorize the delete here
 
         # Delete the Game
         $this->gameService->delete(game: $game);
+
+        # Response
         return response()->json([], 200);
     }
 }
