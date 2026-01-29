@@ -11,7 +11,7 @@ One branch for each "Sprint", merged into the main branch using a single PR:
   - Implementing simple authentication using API-Key
   - I'll come back to implement OAuth2 at the end if I have time.
   - See [README.md](../README.md)
-- [ ] **PR 2 (Sprint 2):** Games CRUD
+- [x] **PR 2 (Sprint 2):** Games CRUD
   - Implementing CRUD endpoints for the `game` resource.
   - See [README.md](../README.md)
 - [ ] **PR 3 (Sprint 3):** Mods CRUD

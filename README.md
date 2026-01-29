@@ -34,15 +34,15 @@ make api-browse-games
 
 ### Makefile Commands
 
-| Command                   | Description                                     |
-|---------------------------|-------------------------------------------------|
-| `make run-server`         | Start the server at port 8000                   |
-| `make setup-env`          | Setup the environment variables                 |
-| `make setup-db`           | Migrate and seed the database                   |
-| `make api-browse-games`   | Browse the existing games                       |
-| `make api-create-game`    | Create a new game                               |
-| `make api-read-game ID=1` | Get an existing game by ID                      |
-| `make api-update-game`    | Update an existing game (if you are authorized) |
-| `make api-delete-game`    | Delete an existing game (if you are authorized) |
-| `make test-all`           | Run the repo's full test suite                  |
-| `make test-games`         | Run the repo's game feature tests               |
+| Command                     | Description                                     |
+|-----------------------------|-------------------------------------------------|
+| `make run-server`           | Start the server at port 8000                   |
+| `make setup-env`            | Setup the environment variables                 |
+| `make setup-db`             | Migrate and seed the database                   |
+| `make api-browse-games`     | Browse the existing games                       |
+| `make api-create-game`      | Create a new game                               |
+| `make api-read-game ID=1`   | Get an existing game by ID                      |
+| `make api-update-game ID=1` | Update an existing game (if you are authorized) |
+| `make api-delete-game ID=1` | Delete an existing game (if you are authorized) |
+| `make test-all`             | Run the repo's full test suite                  |
+| `make test-games`           | Run the repo's game feature tests               |
