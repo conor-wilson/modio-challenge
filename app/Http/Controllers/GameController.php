@@ -69,7 +69,8 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function update(Request $request, Game $game): JsonResponse
     {
-        # TODO: We should authorize the update here
+        # Confirm correct Authorization
+        $this->authorize('update', $game);
 
         # Update the Game
         $updatedGame = $this->gameService->update(
@@ -90,7 +91,8 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function delete(Request $request, Game $game): JsonResponse
     {
-        # TODO: We should authorize the delete here
+        # Confirm correct Authorization
+        $this->authorize('delete', $game);
 
         # Delete the Game
         $this->gameService->delete(game: $game);
