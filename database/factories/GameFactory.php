@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
+
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +20,16 @@ class GameFactory extends Factory
     {
         return [
             'name' => fake()->word(),
-            'user_id' => \App\Models\User::factory(), # Creates a new user to associate with the game
         ];
+    }
+
+    /**
+     * Set the user for the game.
+     */
+    public function forUser(User $user): static
+    {
+        return $this->state(fn(array $attributes) => [
+            'user_id' => $user->id,
+        ]);
     }
 }

@@ -11,6 +11,7 @@ use Tests\TestCase;
 class ModTest extends TestCase
 {
 
+    # Seed the database before each test
     use RefreshDatabase;
     protected $seeder = DatabaseSeeder::class;
 

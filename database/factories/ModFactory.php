@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
+use App\Models\Game;
+
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,8 +21,26 @@ class ModFactory extends Factory
     {
         return [
             'name' => fake()->word(),
-            'user_id' => \App\Models\User::factory(), # Creates a new user to associate with the mod
-            'game_id' => \App\Models\Game::factory(), # Creates a new game to associate with the mod
         ];
+    }
+
+    /**
+     * Set the user for the mod.
+     */
+    public function forUser(User $user): static
+    {
+        return $this->state(fn(array $attributes) => [
+            'user_id' => $user->id,
+        ]);
+    }
+
+    /**
+     * Set the game for the mod.
+     */
+    public function forGame(Game $game): static
+    {
+        return $this->state(fn(array $attributes) => [
+            'game_id' => $game->id,
+        ]);
     }
 }
