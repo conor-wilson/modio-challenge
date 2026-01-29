@@ -5,10 +5,16 @@ run-server:
 	php artisan serve
 
 # Setup the environment 
-# TODO: Change this to setup database in a container
 setup-env:
 	cp .env.example .env
 	php artisan key:generate
+
+# Docker commands
+docker-up:
+	docker-compose up --build
+
+docker-down:
+	docker-compose down
 
 # Setup the database
 setup-db:

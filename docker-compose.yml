@@ -1,0 +1,49 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: modio-challenge-app
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./storage:/var/www/html/storage
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=laravel
+      - DB_USERNAME=root
+      - DB_PASSWORD=password123
+    networks:
+      - modio-network
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: modio-challenge-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: laravel
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_PASSWORD: password123
+      MYSQL_USER: laravel
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - modio-network
+
+volumes:
+  db_data:
+    driver: local
+
+networks:
+  modio-network:
+    driver: bridge
