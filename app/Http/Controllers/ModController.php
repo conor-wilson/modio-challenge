@@ -9,6 +9,8 @@ use App\Services\ModService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+# TODO: We could be validating the request data more.
+
 class ModController implements ModControllerInterface
 {
     private $modService;
@@ -37,7 +39,13 @@ class ModController implements ModControllerInterface
      */
     public function create(Request $request, Game $game)
     {
-        // TODO: Implement create() method.
+        $mod = $this->modService->create(
+            user: $request->user(),
+            game: $game,
+            data: $request->only(['name'])
+        );
+
+        return response()->json($mod);
     }
 
     public function read(Request $request, Game $game, Mod $mod): JsonResponse
