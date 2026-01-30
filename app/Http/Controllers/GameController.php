@@ -28,10 +28,15 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function browse(Request $request): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('viewAny', Game::class);
+
+        # Browse games
         $games = $this->gameService->browse(
             perPage: (int) $request->get('page_size', 10)
         );
 
+        # Response
         return response()->json($games);
     }
 
@@ -43,11 +48,16 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function create(Request $request): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('create', Game::class);
+
+        # Create the game
         $game = $this->gameService->create(
             user: $request->user(),
             data: $request->only(['name'])
         );
 
+        # Response
         return response()->json($game, Response::HTTP_CREATED);
     }
 
@@ -60,6 +70,10 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function read(Request $request, Game $game): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('view', $game);
+
+        # Response
         return response()->json($game);
     }
 
