@@ -48,6 +48,11 @@ class ModController extends Controller implements ModControllerInterface
         # Ensure correct Authorization
         $this->authorize('create', Mod::class);
 
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
         # Create the mod
         $mod = $this->modService->create(
             user: $request->user(),
@@ -72,6 +77,11 @@ class ModController extends Controller implements ModControllerInterface
     {
         # Confirm correct Authorization
         $this->authorize('update', $mod);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
 
         # Update the mod
         $updatedMod = $this->modService->update(
