@@ -9,5 +9,3 @@
 - I've elected not to implement OAuth2 and just keep it as ApiKey authorization since I've ran out of time. I can see there is some infrastructure in place to support this feature and I've left TODOs where appropriate, but again I've decided not to implement it. 
 - There seems to be some hints towards email verification. Right now we explicitely don't verify emails. Unfortunately I've run out of time to address this so it'll have to wait for next sprit! ;)
 - Unfortunately, I don't have time to implement the cache. 
-
-# TODO: The read endpoint seems to default to ID=1 if the ID isn't provided. 
