@@ -33,6 +33,10 @@ The Docker setup automatically:
 make api-browse-games
 ```
 
+### API Documentation
+
+A Postman collection is available in [`docs/postman-collection.json`](docs/postman-collection.json). Import it into Postman to test all API endpoints.
+
 ### Alternative: Local Setup
 
 If you prefer to run without Docker:
