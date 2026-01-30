@@ -39,7 +39,7 @@ If you prefer to run without Docker:
 
 ```bash
 # Install dependencies
-composer install
+make install-deps
 
 # Setup environment
 make setup-env
@@ -54,7 +54,7 @@ make run-server
 make api-browse-games
 ```
 
-**NOTE:** If you use this method, you will need to setup and configure your own MySQL database locally, and as such you may need to configure the `.env` file.
+**NOTE:** If you use this method, you will need to setup and configure your own MySQL database locally, and as such you may need to configure the `.env` file. **You will also need to make sure you are using PHPv8.5!**
 
 ### Makefile Commands
 
@@ -62,13 +62,14 @@ make api-browse-games
 
 | Command                     | Description                                     |
 |-----------------------------|-------------------------------------------------|
-| `make dc-up`            | Build and start Docker containers               |
-| `make dc-down`          | Stop and remove Docker containers               |
+| `make dc-up`                | Build and start Docker containers               |
+| `make dc-down`              | Stop and remove Docker containers               |
 
 #### Local Development Commands
 
 | Command                     | Description                                     |
 |-----------------------------|-------------------------------------------------|
+| `make install-deps`         | Install project dependancies                    |
 | `make run-server`           | Start the server at port 8000                   |
 | `make setup-env`            | Setup the environment variables                 |
 | `make setup-db`             | Migrate and seed the database                   |
