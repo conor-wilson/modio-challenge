@@ -59,6 +59,7 @@ class ModTest extends TestCase
     public function testCreateSucceedsWhileAuthenticated(): void
     {
         $game = Game::inRandomOrder()->first();
+        $testUser = \App\Models\User::where('email', 'test@example.com')->first(); # TODO: There's probably a better way to do this.
 
         $this
             ->post(
@@ -78,7 +79,7 @@ class ModTest extends TestCase
             ->assertJsonFragment([
                 'name' => 'Lightsaber',
                 'game_id' => $game->id,
-                'user_id' => 1, # The test user created in the seeder has ID 1 # TODO: This is brittle, find a better way
+                'user_id' => $testUser->id,
             ]);
     }
 
