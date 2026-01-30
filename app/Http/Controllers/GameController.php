@@ -9,10 +9,28 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
+/**
+ * Class GameController
+ * 
+ * Controller responsible for handling CRUD operations for games.
+ * 
+ * @package App\Http\Controllers
+ */
 class GameController extends Controller implements GameControllerInterface
 {
+    /**
+     * The game service instance.
+     * 
+     * @var GameService
+     */
     private GameService $gameService;
 
+    /**
+     * Create a new GameController instance.
+     * 
+     * @param GameService $gameService The game service for business logic
+     * @return void
+     */
     public function __construct(GameService $gameService)
     {
         $this->gameService = $gameService;

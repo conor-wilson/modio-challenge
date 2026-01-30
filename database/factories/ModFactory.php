@@ -8,6 +8,12 @@ use App\Models\Game;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
+ * Class ModFactory
+ * 
+ * Factory for generating Mod model instances for testing and seeding.
+ *
+ * @package Database\Factories
+ * 
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Mod>
  */
 class ModFactory extends Factory
@@ -15,7 +21,7 @@ class ModFactory extends Factory
     /**
      * Define the model's default state.
      *
-     * @return array<string, mixed>
+     * @return array<string, mixed> Array of default model attributes
      */
     public function definition(): array
     {
@@ -26,6 +32,9 @@ class ModFactory extends Factory
 
     /**
      * Set the user for the mod.
+     *
+     * @param User $user The user who will be the mod creator
+     * @return static The factory instance for method chaining
      */
     public function forUser(User $user): static
     {
@@ -36,6 +45,9 @@ class ModFactory extends Factory
 
     /**
      * Set the game for the mod.
+     *
+     * @param Game $game The game this mod will belong to
+     * @return static The factory instance for method chaining
      */
     public function forGame(Game $game): static
     {

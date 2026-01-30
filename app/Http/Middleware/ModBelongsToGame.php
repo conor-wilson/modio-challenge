@@ -9,8 +9,23 @@ use Illuminate\Routing\Exceptions\InvalidSignatureException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * Class ModBelongsToGame
+ * 
+ * Middleware to validate that a mod belongs to the specified game.
+ * 
+ * @package App\Http\Middleware
+ */
 class ModBelongsToGame extends Middleware
 {
+    /**
+     * Handle an incoming request.
+     * 
+     * @param Request $request The incoming HTTP request
+     * @param Closure $next The next middleware in the pipeline
+     * @param mixed ...$guards Additional authentication guards (inherited)
+     * @return Response The HTTP response
+     */
     public function handle($request, \Closure $next, ...$guards): Response
     {
         # Get the mod via the route param

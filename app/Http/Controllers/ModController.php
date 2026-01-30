@@ -10,10 +10,28 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Class ModController
+ * 
+ * Controller responsible for handling CRUD operations for game mods.
+ * 
+ * @package App\Http\Controllers
+ */
 class ModController extends Controller implements ModControllerInterface
 {
-    private $modService;
+    /**
+     * The mod service instance.
+     * 
+     * @var ModService
+     */
+    private ModService $modService;
 
+    /**
+     * Create a new ModController instance.
+     * 
+     * @param ModService $modService The mod service for business logic
+     * @return void
+     */
     public function __construct(ModService $modService)
     {
         $this->modService = $modService;

@@ -8,6 +8,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * Class Game
+ * 
+ * Model representing a game in the system.
+ * 
+ * @package App\Models
+ * 
+ * @property int $id The primary key
+ * @property int $user_id The ID of the user who created this game
+ * @property string $name The name of the game
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property-read User $user The user who created this game
+ * @property-read \Illuminate\Database\Eloquent\Collection|Mod[] $mods The mods belonging to this game
+ * @property-read int|null $mods_count The count of mods for this game
+ * 
  * @OA\Schema(
  *     schema="Game",
  *     title="Game",

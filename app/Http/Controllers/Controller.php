@@ -7,6 +7,12 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 
 /**
+ * Class Controller
+ * 
+ * Base controller class for all application controllers.
+ * 
+ * @package App\Http\Controllers
+ * 
  * @OA\Info(
  *     title="Mod.io API",
  *     version="1.0.0",
