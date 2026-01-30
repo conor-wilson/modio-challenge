@@ -51,6 +51,11 @@ class GameController extends Controller implements GameControllerInterface
         # Ensure correct Authorization
         $this->authorize('create', Game::class);
 
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
         # Create the game
         $game = $this->gameService->create(
             user: $request->user(),
@@ -88,6 +93,11 @@ class GameController extends Controller implements GameControllerInterface
     {
         # Confirm correct Authorization
         $this->authorize('update', $game);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
 
         # Update the Game
         $updatedGame = $this->gameService->update(

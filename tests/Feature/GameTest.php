@@ -229,4 +229,130 @@ class GameTest extends TestCase
             )
             ->assertStatus(Response::HTTP_UNAUTHORIZED);
     }
+
+    public function testCreateFailsWhenNameIsNotProvided(): void
+    {
+        $this
+            ->post(
+                uri: 'api/games',
+                data: [],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
+
+    public function testCreateFailsWhenNameIsWrongDataType(): void
+    {
+        $this
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 12345],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
+
+    public function testCreateFailsWhenNameIsTooLong(): void
+    {
+        // Create a name with 256 characters (exceeds the max:255 validation rule)
+        $longName = str_repeat('a', 256);
+
+        $this
+            ->post(
+                uri: 'api/games',
+                data: ['name' => $longName],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
+
+    public function testUpdateFailsWhenNameIsNotProvided(): void
+    {
+        // Create the game first
+        $response = $this
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1']
+            )
+            ->assertStatus(Response::HTTP_CREATED);
+
+        // Attempt to update without providing name
+        $this
+            ->put(
+                uri: 'api/games/' . $response->json('id'),
+                data: [],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
+
+    public function testUpdateFailsWhenNameIsWrongDataType(): void
+    {
+        // Create the game first
+        $response = $this
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1']
+            )
+            ->assertStatus(Response::HTTP_CREATED);
+
+        // Attempt to update with wrong data type
+        $this
+            ->put(
+                uri: 'api/games/' . $response->json('id'),
+                data: ['name' => 12345],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
+
+    public function testUpdateFailsWhenNameIsTooLong(): void
+    {
+        // Create the game first
+        $response = $this
+            ->post(
+                uri: 'api/games',
+                data: ['name' => 'Rogue Knight'],
+                headers: ['X-API-Key' => 'test-api-key-1']
+            )
+            ->assertStatus(Response::HTTP_CREATED);
+
+        // Create a name with 256 characters (exceeds the max:255 validation rule)
+        $longName = str_repeat('a', 256);
+
+        // Attempt to update with name that's too long
+        $this
+            ->put(
+                uri: 'api/games/' . $response->json('id'),
+                data: ['name' => $longName],
+                headers: [
+                    'X-API-Key' => 'test-api-key-1',
+                    'Accept' => 'application/json'
+                ]
+            )
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertJsonValidationErrors(['name']);
+    }
 }
