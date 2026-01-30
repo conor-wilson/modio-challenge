@@ -10,9 +10,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-# TODO: We could be validating the request data more.
-# TODO: Should we always authorize these actions? That way changes to policies are always respected.
-
 class ModController extends Controller implements ModControllerInterface
 {
     private $modService;
@@ -24,11 +21,16 @@ class ModController extends Controller implements ModControllerInterface
 
     public function browse(Request $request, Game $game): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('viewAny', Mod::class);
+
+        # Browse mods for the specified game
         $mods = $this->modService->browse(
             $game,
             (int) $request->get("page_size", 10)
         );
 
+        # Response
         return response()->json($mods);
     }
 
@@ -41,17 +43,31 @@ class ModController extends Controller implements ModControllerInterface
      */
     public function create(Request $request, Game $game)
     {
+        # Ensure correct Authorization
+        $this->authorize('create', Mod::class);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        # Create the mod
         $mod = $this->modService->create(
             user: $request->user(),
             game: $game,
             data: $request->only(['name'])
         );
 
+        # Response
         return response()->json($mod, Response::HTTP_CREATED);
     }
 
     public function read(Request $request, Game $game, Mod $mod): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('view', $mod);
+
+        # Response
         return response()->json($mod);
     }
 
@@ -59,6 +75,11 @@ class ModController extends Controller implements ModControllerInterface
     {
         # Confirm correct Authorization
         $this->authorize('update', $mod);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
 
         # Update the mod
         $updatedMod = $this->modService->update(
@@ -79,6 +100,6 @@ class ModController extends Controller implements ModControllerInterface
         $this->modService->delete($mod);
 
         # Response
-        return response()->json(null, 200);
+        return response()->json(null, Response::HTTP_NO_CONTENT);
     }
 }

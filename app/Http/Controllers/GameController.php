@@ -9,8 +9,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-# TODO: We could be validating the request data more.
-
 class GameController extends Controller implements GameControllerInterface
 {
     private GameService $gameService;
@@ -28,10 +26,15 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function browse(Request $request): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('viewAny', Game::class);
+
+        # Browse games
         $games = $this->gameService->browse(
             perPage: (int) $request->get('page_size', 10)
         );
 
+        # Response
         return response()->json($games);
     }
 
@@ -43,11 +46,21 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function create(Request $request): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('create', Game::class);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        # Create the game
         $game = $this->gameService->create(
             user: $request->user(),
             data: $request->only(['name'])
         );
 
+        # Response
         return response()->json($game, Response::HTTP_CREATED);
     }
 
@@ -60,6 +73,10 @@ class GameController extends Controller implements GameControllerInterface
      */
     public function read(Request $request, Game $game): JsonResponse
     {
+        # Ensure correct Authorization
+        $this->authorize('view', $game);
+
+        # Response
         return response()->json($game);
     }
 
@@ -74,6 +91,11 @@ class GameController extends Controller implements GameControllerInterface
     {
         # Confirm correct Authorization
         $this->authorize('update', $game);
+
+        # Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
 
         # Update the Game
         $updatedGame = $this->gameService->update(

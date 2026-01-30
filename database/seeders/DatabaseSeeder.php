@@ -5,8 +5,6 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-# TODO: Add authorization keys for each seeded user.
-
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -32,10 +30,20 @@ class DatabaseSeeder extends Seeder
         API Key seeds 
         */
 
+        # Specific API key for the test user
         \App\Models\ApiKey::factory()->create([
             'user_id' => $testUser->id,
             'key_hash' => hash('sha256', 'test-api-key-1'),
         ]);
+
+        # API keys for all random users
+        $randomUsers->each(
+            fn($user) =>
+            \App\Models\ApiKey::factory()->create([
+                'user_id' => $user->id,
+                'key_hash' => hash('sha256', 'api-key-' . $user->id . '-' . time()),
+            ])
+        );
 
         /*
         Game seeds 

@@ -1,14 +1,24 @@
 # Makefile for running mod.io Challenge by Conor Wilson
 
+# Install project dependencies
+install-deps:
+	composer install
+
 # Run the REST application
-run-server:
+run-server: install-deps
 	php artisan serve
 
 # Setup the environment 
-# TODO: Change this to setup database in a container
 setup-env:
 	cp .env.example .env
 	php artisan key:generate
+
+# Docker commands
+dc-up:
+	docker-compose up --build -d
+
+dc-down:
+	docker-compose down
 
 # Setup the database
 setup-db:

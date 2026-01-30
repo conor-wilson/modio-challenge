@@ -48,7 +48,6 @@ class ModService
      */
     public function update(Mod $mod, array $data): Mod
     {
-        # TODO: What if the mod name is empty?
         $mod->update([
             'name' => $data['name'],
         ]);

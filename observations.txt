@@ -1,11 +1,13 @@
-- No `app/Http/Middleware/Requests` 
-- No `app/Policies`
-- No individual factory files.
+- No `app/Http/Middleware/Requests`
 - No individual seeder files. 
 - No need for read() function in the service layer
 - Using only(['name']) appears to be convention rather than providing entire request data to service layer. This is sensible because it protects against malicious data injection. 
 - All the tests search for endpoints without the `api` prefix (ie: `games` rather than `api/games`), even though `RouteServiceProvider` has been configured to prefix everything with `api`. I have elected to change the tests rather than removing the prefix from the application, as research seems to indicate that the `api` prefix is convention.
 - The example password in the User factory was an already hashed string, even though it is hash-cast in the mode. This caused errors in tests because the hash could not be validated (due to laravel's more minimal hash validation when running tests compared to full hashing context). This meant that I elected to change how the passwords were being generated. 
 - There seems to be some deprecated features accessed in database.php. This is caused by my upgrading of the project to the latest version of PHP. Usually I would fix this and replace the deprecated calls to their modern replacements, but since this is an assessment, I don't want to risk this project not working on legacy versions of PHP. Therefore, I will leave it as it is. 
+- I found the commented code that removed the SQLLite feature in PHPUnit, which I saw as an easter egg to be re-enabled. Now, when tests run, they use a fresh in-memory SQLLite DB so they don't have any dependancy on any existing database.
+- I've elected not to implement OAuth2 and just keep it as ApiKey authorization since I've ran out of time. I can see there is some infrastructure in place to support this feature and I've left TODOs where appropriate, but again I've decided not to implement it. 
+- There seems to be some hints towards email verification. Right now we explicitely don't verify emails. Unfortunately I've run out of time to address this so it'll have to wait for next sprit! ;)
+- 
 
 # TODO: The read endpoint seems to default to ID=1 if the ID isn't provided. 
