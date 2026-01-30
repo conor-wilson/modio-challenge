@@ -13,7 +13,7 @@ class GameTest extends TestCase
 {
     # Seed the database before each test
     use RefreshDatabase;
-    protected $seeder = DatabaseSeeder::class;
+    protected $seed = true;
 
     public function testBrowseSucceeds(): void
     {
