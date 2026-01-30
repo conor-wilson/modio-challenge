@@ -1,4 +1,28 @@
 services:
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: modio-challenge-migrate
+    volumes:
+      - .:/var/www/html
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=laravel
+      - DB_USERNAME=root
+      - DB_PASSWORD=password123
+    networks:
+      - modio-network
+    depends_on:
+      - db
+    entrypoint: [ "/bin/bash" ]
+    command: [ "/var/www/html/docker-migrate.sh" ]
+    restart: "no"
+
   app:
     build:
       context: .
@@ -22,7 +46,10 @@ services:
     networks:
       - modio-network
     depends_on:
-      - db
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_started
 
   db:
     image: mysql:8.0

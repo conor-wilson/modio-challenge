@@ -10,10 +10,10 @@ setup-env:
 	php artisan key:generate
 
 # Docker commands
-docker-up:
-	docker-compose up --build
+dc-up:
+	docker-compose up --build -d
 
-docker-down:
+dc-down:
 	docker-compose down
 
 # Setup the database
