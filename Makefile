@@ -1,7 +1,11 @@
 # Makefile for running mod.io Challenge by Conor Wilson
 
+# Install project dependencies
+install-deps:
+	composer install
+
 # Run the REST application
-run-server:
+run-server: install-deps
 	php artisan serve
 
 # Setup the environment 

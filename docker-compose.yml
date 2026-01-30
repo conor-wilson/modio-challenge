@@ -18,7 +18,8 @@ services:
     networks:
       - modio-network
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     entrypoint: [ "/bin/bash" ]
     command: [ "/var/www/html/docker-migrate.sh" ]
     restart: "no"
@@ -66,6 +67,11 @@ services:
       - db_data:/var/lib/mysql
     networks:
       - modio-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   db_data:
