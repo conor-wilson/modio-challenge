@@ -9,8 +9,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-# TODO: We could be validating the request data more.
-
 class GameController extends Controller implements GameControllerInterface
 {
     private GameService $gameService;

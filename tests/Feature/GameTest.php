@@ -7,8 +7,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Response;
 use Tests\TestCase;
 
-# TODO: Refactor the test API key to be a constant that can be accessed from somewhere.
-
 class GameTest extends TestCase
 {
     # Seed the database before each test
@@ -21,7 +19,7 @@ class GameTest extends TestCase
         $this
             ->get(
                 uri: 'api/games',
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -56,7 +54,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_CREATED)
             ->assertJsonStructure([
@@ -78,14 +76,14 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
 
         # Read the game
         $this
             ->get(
                 uri: 'api/games/' . $response->json('id'),
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -117,7 +115,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
 
         # Update the game
@@ -125,7 +123,7 @@ class GameTest extends TestCase
             ->put(
                 uri: 'api/games/' . $response->json('id'),
                 data: ['name' => 'Rogue Knight Remastered'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -147,7 +145,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
 
         # Attempt to update the game while unauthenticated
@@ -166,14 +164,14 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
 
         # Ensure the game actually exists
         $this
             ->get(
                 uri: 'api/games/' . $response->json('id'),
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -191,7 +189,7 @@ class GameTest extends TestCase
         $this
             ->delete(
                 uri: 'api/games/' . $response->json('id'),
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_NO_CONTENT);
     }
@@ -203,14 +201,14 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
 
         # Ensure the game actually exists
         $this
             ->get(
                 uri: 'api/games/' . $response->json('id'),
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -237,7 +235,7 @@ class GameTest extends TestCase
                 uri: 'api/games',
                 data: [],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -252,7 +250,7 @@ class GameTest extends TestCase
                 uri: 'api/games',
                 data: ['name' => 12345],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -270,7 +268,7 @@ class GameTest extends TestCase
                 uri: 'api/games',
                 data: ['name' => $longName],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -285,7 +283,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
 
@@ -295,7 +293,7 @@ class GameTest extends TestCase
                 uri: 'api/games/' . $response->json('id'),
                 data: [],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -310,7 +308,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
 
@@ -320,7 +318,7 @@ class GameTest extends TestCase
                 uri: 'api/games/' . $response->json('id'),
                 data: ['name' => 12345],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -335,7 +333,7 @@ class GameTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
 
@@ -348,7 +346,7 @@ class GameTest extends TestCase
                 uri: 'api/games/' . $response->json('id'),
                 data: ['name' => $longName],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )

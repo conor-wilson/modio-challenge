@@ -24,7 +24,7 @@ class ModTest extends TestCase
         $this
             ->get(
                 uri: 'api/games/' . $game->id . '/mods',
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -64,7 +64,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED)
             ->assertJsonStructure([
@@ -89,7 +89,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -99,7 +99,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -108,7 +108,7 @@ class ModTest extends TestCase
         $this
             ->get(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -147,7 +147,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -157,7 +157,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -167,7 +167,7 @@ class ModTest extends TestCase
             ->put(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => 'Lightsabers (Full set)'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -192,7 +192,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             );
         $game = Game::find($response->json('id'));
 
@@ -200,7 +200,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             );
         $mod = Mod::find($response->json('id'));
 
@@ -219,7 +219,7 @@ class ModTest extends TestCase
         $response = $this->post(
             uri: 'api/games',
             data: ['name' => 'Rogue Knight'],
-            headers: ['X-API-Key' => 'test-api-key-1'],
+            headers: ['X-API-Key' => self::TEST_API_KEY],
         );
         $game = Game::find($response->json('id'));
 
@@ -228,7 +228,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -237,7 +237,7 @@ class ModTest extends TestCase
         $this
             ->get(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK);
 
@@ -256,7 +256,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             );
         $game = Game::find($response->json('id'));
 
@@ -265,7 +265,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -274,7 +274,7 @@ class ModTest extends TestCase
         $this
             ->get(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => 'test-api-key-1'],
+                headers: ['X-API-Key' => self::TEST_API_KEY],
             )
             ->assertStatus(Response::HTTP_OK);
 
@@ -295,7 +295,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods',
                 data: [],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -312,7 +312,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 12345],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -332,7 +332,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => $longName],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -347,7 +347,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -357,7 +357,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -368,7 +368,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: [],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -383,7 +383,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -393,7 +393,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -404,7 +404,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => 12345],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )
@@ -419,7 +419,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games',
                 data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -429,7 +429,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => 'test-api-key-1']
+                headers: ['X-API-Key' => self::TEST_API_KEY]
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -443,7 +443,7 @@ class ModTest extends TestCase
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => $longName],
                 headers: [
-                    'X-API-Key' => 'test-api-key-1',
+                    'X-API-Key' => self::TEST_API_KEY,
                     'Accept' => 'application/json'
                 ]
             )

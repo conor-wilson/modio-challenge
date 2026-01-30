@@ -10,8 +10,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-# TODO: We could be validating the request data more.
-
 class ModController extends Controller implements ModControllerInterface
 {
     private $modService;
