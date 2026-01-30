@@ -6,12 +6,21 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Class ApiKeyAuth
+ * 
+ * Middleware for API key authentication.
+ * 
+ * @package App\Http\Middleware
+ */
 class ApiKeyAuth
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * 
+     * @param Request $request The incoming HTTP request
+     * @param Closure $next The next middleware in the pipeline
+     * @return Response The HTTP response
      */
     public function handle(Request $request, Closure $next): Response
     {

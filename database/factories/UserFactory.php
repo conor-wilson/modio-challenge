@@ -6,6 +6,12 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
+ * Class UserFactory
+ * 
+ * Factory for generating User model instances for testing and seeding.
+ * 
+ * @package Database\Factories
+ * 
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
  */
 class UserFactory extends Factory
@@ -13,7 +19,7 @@ class UserFactory extends Factory
     /**
      * Define the model's default state.
      *
-     * @return array<string, mixed>
+     * @return array<string, mixed> Array of default model attributes
      */
     public function definition(): array
     {
@@ -27,9 +33,11 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified. 
-     * 
+     * Indicate that the model's email address should be unverified.
+     *
      * TODO: Unverified?? Shouldn't we be verifying this??
+     * 
+     * @return static The factory instance for method chaining
      */
     public function unverified(): static
     {

@@ -17,7 +17,7 @@ One branch for each "Sprint", merged into the main branch using a single PR:
 - [x] **PR 3 (Sprint 3):** Mods CRUD
   - Implementing CRUD endpoints for the `mod` resource.
   - See [README.md](../README.md)
-- [ ] **PR 4**: Follow-Up Changes
+- [x] **PR 4**: Follow-Up Changes
   - If time permits, go back and implement OAuth2. 
   - Do a final sweep of the code as it currently stands.
   - Add any extra test cases that might make sense. 

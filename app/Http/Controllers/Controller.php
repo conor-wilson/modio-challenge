@@ -6,6 +6,28 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
 
+/**
+ * Class Controller
+ * 
+ * Base controller class for all application controllers.
+ * 
+ * @package App\Http\Controllers
+ * 
+ * @OA\Info(
+ *     title="Mod.io API",
+ *     version="1.0.0",
+ *     description="API for managing games and mods",
+ *     @OA\Contact(
+ *         email="support@mod.io"
+ *     )
+ * )
+ * @OA\SecurityScheme(
+ *     type="apiKey",
+ *     in="header",
+ *     securityScheme="apiKey",
+ *     name="X-API-Key"
+ * )
+ */
 class Controller extends BaseController
 {
     use AuthorizesRequests, ValidatesRequests;

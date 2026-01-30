@@ -8,15 +8,20 @@ use App\Models\Mod;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
- * ModService
+ * Class ModService
+ * 
+ * Service layer for mod business logic.
+ * 
+ * @package App\Services
  */
 class ModService
 {
     /**
-     * Browse mods.
+     * Browse mods for a game.
      * 
-     * @param int $perPage
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     * @param Game $game The game whose mods to retrieve
+     * @param int $perPage The number of mods to display per page
+     * @return LengthAwarePaginator The paginated collection of mods
      */
     public function browse(Game $game, int $perPage): LengthAwarePaginator
     {
@@ -24,12 +29,12 @@ class ModService
     }
 
     /**
-     * Create a mod.
+     * Create a mod for a game.
      * 
-     * @param User $user
-     * @param Game $game
-     * @param array $data
-     * @return Mod|\Illuminate\Database\Eloquent\Model
+     * @param User $user The user creating the mod
+     * @param Game $game The game this mod belongs to
+     * @param array $data The mod data containing at minimum the 'name' field
+     * @return Mod The newly created mod instance
      */
     public function create(User $user, Game $game, array $data): Mod
     {
@@ -42,9 +47,9 @@ class ModService
     /**
      * Update a mod.
      * 
-     * @param Mod $mod
-     * @param array $data
-     * @return Mod
+     * @param Mod $mod The mod instance to update
+     * @param array $data The updated mod data containing at minimum the 'name' field
+     * @return Mod The updated mod instance
      */
     public function update(Mod $mod, array $data): Mod
     {
@@ -57,7 +62,7 @@ class ModService
     /**
      * Delete a mod.
      * 
-     * @param Mod $mod
+     * @param Mod $mod The mod instance to delete
      * @return void
      */
     public function delete(Mod $mod): void
