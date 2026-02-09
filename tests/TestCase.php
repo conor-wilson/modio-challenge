@@ -25,7 +25,6 @@ abstract class TestCase extends BaseTestCase
 
     /**
      * Clear authentication for unauthenticated test scenarios.
-     * Note: With Passport::actingAs(), we need to start a fresh test without calling actingAs.
      */
     protected function clearAuthentication(): void
     {

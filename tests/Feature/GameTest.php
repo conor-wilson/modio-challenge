@@ -146,6 +146,9 @@ class GameTest extends TestCase
                 data: ['name' => 'Rogue Knight']
             );
 
+        # Clear authentication
+        $this->clearAuthentication();
+
         # Attempt to update the game while unauthenticated
         $this
             ->put(
@@ -210,6 +213,9 @@ class GameTest extends TestCase
             ->assertJsonFragment([
                 'name' => 'Rogue Knight'
             ]);
+
+        # Clear authentication
+        $this->clearAuthentication();
 
         # Attempt to delete the game while unauthenticated
         $this

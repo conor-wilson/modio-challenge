@@ -199,6 +199,9 @@ class ModTest extends TestCase
             );
         $mod = Mod::find($response->json('id'));
 
+        // Clear authentication
+        $this->clearAuthentication();
+
         // This should fail with 401 Unauthorized, as expected
         $this
             ->put(
@@ -264,6 +267,9 @@ class ModTest extends TestCase
         $this
             ->get(uri: 'api/games/' . $game->id . '/mods/' . $mod->id)
             ->assertStatus(Response::HTTP_OK);
+
+        // Clear authentication
+        $this->clearAuthentication();
 
         // Then we finally attempt to delete it without authentication present
         $this
