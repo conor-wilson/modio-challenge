@@ -24,7 +24,6 @@ use Laravel\Passport\HasApiTokens;
  * @property string|null $remember_token
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection|ApiKey[] $apiKeys The API keys belonging to this user
  * @property-read int|null $api_keys_count
  * @property-read \Illuminate\Database\Eloquent\Collection|Game[] $games The games created by this user
  * @property-read int|null $games_count
@@ -67,16 +66,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
-    /**
-     * Get the API keys for the user.
-     * 
-     * @return HasMany
-     */
-    public function apiKeys(): HasMany
-    {
-        return $this->hasMany(ApiKey::class);
-    }
 
     /**
      * Get the games for the user.

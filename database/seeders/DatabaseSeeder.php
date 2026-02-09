@@ -27,25 +27,6 @@ class DatabaseSeeder extends Seeder
         $randomUsers = \App\Models\User::factory()->count(10)->create();
         $allUsers = $randomUsers->push($testUser);
 
-        /* 
-        API Key seeds 
-        */
-
-        # Specific API key for the test user
-        \App\Models\ApiKey::factory()->create([
-            'user_id' => $testUser->id,
-            'key_hash' => hash('sha256', 'test-api-key-1'),
-        ]);
-
-        # API keys for all random users
-        $randomUsers->each(
-            fn($user) =>
-            \App\Models\ApiKey::factory()->create([
-                'user_id' => $user->id,
-                'key_hash' => hash('sha256', 'api-key-' . $user->id . '-' . time()),
-            ])
-        );
-
         /*
         Game seeds 
         */
