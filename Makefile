@@ -24,6 +24,7 @@ dc-down:
 setup-db:
 	php artisan migrate:reset
 	php artisan migrate
+	php artisan passport:install
 	php artisan db:seed
 
 # Curl the Browse Games endpoint of the REST application
