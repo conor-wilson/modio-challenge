@@ -44,7 +44,7 @@ class ModController extends Controller implements ModControllerInterface
      *     path="/api/games/{game}/mods",
      *     summary="Get all mods for a game",
      *     tags={"Mods"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -99,7 +99,7 @@ class ModController extends Controller implements ModControllerInterface
      *     path="/api/games/{game}/mods",
      *     summary="Create a new mod for a game",
      *     tags={"Mods"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -156,7 +156,7 @@ class ModController extends Controller implements ModControllerInterface
      *     path="/api/games/{game}/mods/{mod}",
      *     summary="Get a specific mod",
      *     tags={"Mods"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -201,7 +201,7 @@ class ModController extends Controller implements ModControllerInterface
      *     path="/api/games/{game}/mods/{mod}",
      *     summary="Update a mod",
      *     tags={"Mods"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -266,7 +266,7 @@ class ModController extends Controller implements ModControllerInterface
      *     path="/api/games/{game}/mods/{mod}",
      *     summary="Delete a mod",
      *     tags={"Mods"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",

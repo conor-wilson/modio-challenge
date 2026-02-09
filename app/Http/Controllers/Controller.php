@@ -22,10 +22,14 @@ use Illuminate\Routing\Controller as BaseController;
  *     )
  * )
  * @OA\SecurityScheme(
- *     type="apiKey",
- *     in="header",
- *     securityScheme="apiKey",
- *     name="X-API-Key"
+ *     type="oauth2",
+ *     securityScheme="oauth2",
+ *     @OA\Flow(
+ *         flow="password",
+ *         tokenUrl="/oauth/token",
+ *         refreshUrl="/oauth/token",
+ *         scopes={}
+ *     )
  * )
  */
 class Controller extends BaseController

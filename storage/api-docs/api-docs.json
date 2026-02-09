@@ -63,7 +63,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -114,7 +114,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -158,7 +158,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -226,7 +226,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -264,7 +264,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -335,7 +335,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -400,7 +400,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -453,7 +453,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -530,7 +530,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             },
@@ -577,7 +577,7 @@
                 },
                 "security": [
                     {
-                        "apiKey": []
+                        "oauth2": []
                     }
                 ]
             }
@@ -656,10 +656,15 @@
             }
         },
         "securitySchemes": {
-            "apiKey": {
-                "type": "apiKey",
-                "name": "X-API-Key",
-                "in": "header"
+            "oauth2": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "tokenUrl": "/oauth/token",
+                        "refreshUrl": "/oauth/token",
+                        "scopes": {}
+                    }
+                }
             }
         }
     },
