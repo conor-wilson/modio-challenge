@@ -17,15 +17,14 @@ class ModTest extends TestCase
 
     public function testBrowseSucceeds(): void
     {
+        $this->authenticateTestUser();
+
         // Obtain a random game and it's most recently created mod
         $game = Game::inRandomOrder()->first();
         $mod = Mod::query()->where('game_id', '=', $game->id)->first();
 
         $this
-            ->get(
-                uri: 'api/games/' . $game->id . '/mods',
-                headers: ['X-API-Key' => self::TEST_API_KEY],
-            )
+            ->get(uri: 'api/games/' . $game->id . '/mods')
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'current_page',
@@ -59,13 +58,12 @@ class ModTest extends TestCase
     public function testCreateSucceedsWhileAuthenticated(): void
     {
         $game = Game::inRandomOrder()->first();
-        $testUser = \App\Models\User::where('email', 'test@example.com')->first(); # TODO: There's probably a better way to do this.
+        $testUser = $this->authenticateTestUser();
 
         $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED)
             ->assertJsonStructure([
@@ -85,12 +83,13 @@ class ModTest extends TestCase
 
     public function testReadSucceeds(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game that we are going to add a mod to
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -99,18 +98,14 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
 
         // View the mod
         $this
-            ->get(
-                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => self::TEST_API_KEY]
-            )
+            ->get(uri: 'api/games/' . $game->id . '/mods/' . $mod->id)
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
                 'id',
@@ -143,12 +138,13 @@ class ModTest extends TestCase
 
     public function testUpdateSucceedsWhileAuthenticated(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -157,8 +153,7 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -167,8 +162,7 @@ class ModTest extends TestCase
         $this
             ->put(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                data: ['name' => 'Lightsabers (Full set)'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsabers (Full set)']
             )
             ->assertStatus(Response::HTTP_OK)
             ->assertJsonStructure([
@@ -188,22 +182,25 @@ class ModTest extends TestCase
 
     public function testUpdateFailsWhileUnauthenticated(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game, just to create the game successfully.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             );
         $game = Game::find($response->json('id'));
 
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             );
         $mod = Mod::find($response->json('id'));
+
+        // Clear authentication
+        $this->clearAuthentication();
 
         // This should fail with 401 Unauthorized, as expected
         $this
@@ -216,11 +213,12 @@ class ModTest extends TestCase
 
     public function testDeleteSucceedsWhileAuthenticated(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game just so that we have something to attempt to delete.
         $response = $this->post(
             uri: 'api/games',
-            data: ['name' => 'Rogue Knight'],
-            headers: ['X-API-Key' => self::TEST_API_KEY],
+            data: ['name' => 'Rogue Knight']
         );
         $game = Game::find($response->json('id'));
 
@@ -228,36 +226,31 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY],
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
 
         // and just for sanity we make sure it actually got created
         $this
-            ->get(
-                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => self::TEST_API_KEY],
-            )
+            ->get(uri: 'api/games/' . $game->id . '/mods/' . $mod->id)
             ->assertStatus(Response::HTTP_OK);
 
-        // then we finally attempt to delete it without authentication present
+        // then we finally attempt to delete it with authentication present
         $this
-            ->delete(
-                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-            )
-            ->assertStatus(Response::HTTP_UNAUTHORIZED);
+            ->delete(uri: 'api/games/' . $game->id . '/mods/' . $mod->id)
+            ->assertStatus(Response::HTTP_NO_CONTENT);
     }
 
     public function testDeleteFailsWhileUnauthenticated(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game just so that we have something to attempt to delete.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY],
+                data: ['name' => 'Rogue Knight']
             );
         $game = Game::find($response->json('id'));
 
@@ -265,19 +258,18 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY],
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
 
         // Just for sanity we make sure it actually got created
         $this
-            ->get(
-                uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
-                headers: ['X-API-Key' => self::TEST_API_KEY],
-            )
+            ->get(uri: 'api/games/' . $game->id . '/mods/' . $mod->id)
             ->assertStatus(Response::HTTP_OK);
+
+        // Clear authentication
+        $this->clearAuthentication();
 
         // Then we finally attempt to delete it without authentication present
         $this
@@ -289,16 +281,15 @@ class ModTest extends TestCase
 
     public function testCreateFailsWhenNameIsNotProvided(): void
     {
+        $this->authenticateTestUser();
+
         $game = Game::inRandomOrder()->first();
 
         $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: [],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);
@@ -306,16 +297,15 @@ class ModTest extends TestCase
 
     public function testCreateFailsWhenNameIsWrongDataType(): void
     {
+        $this->authenticateTestUser();
+
         $game = Game::inRandomOrder()->first();
 
         $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => 12345],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);
@@ -323,6 +313,8 @@ class ModTest extends TestCase
 
     public function testCreateFailsWhenNameIsTooLong(): void
     {
+        $this->authenticateTestUser();
+
         $game = Game::inRandomOrder()->first();
 
         // Create a name with 256 characters (exceeds the max:255 validation rule)
@@ -332,10 +324,7 @@ class ModTest extends TestCase
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
                 data: ['name' => $longName],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);
@@ -343,12 +332,13 @@ class ModTest extends TestCase
 
     public function testUpdateFailsWhenNameIsNotProvided(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -357,8 +347,7 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -368,10 +357,7 @@ class ModTest extends TestCase
             ->put(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: [],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);
@@ -379,12 +365,13 @@ class ModTest extends TestCase
 
     public function testUpdateFailsWhenNameIsWrongDataType(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -393,8 +380,7 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -404,10 +390,7 @@ class ModTest extends TestCase
             ->put(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => 12345],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);
@@ -415,12 +398,13 @@ class ModTest extends TestCase
 
     public function testUpdateFailsWhenNameIsTooLong(): void
     {
+        $this->authenticateTestUser();
+
         // Create the game.
         $response = $this
             ->post(
                 uri: 'api/games',
-                data: ['name' => 'Rogue Knight'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Rogue Knight']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $game = Game::find($response->json('id'));
@@ -429,8 +413,7 @@ class ModTest extends TestCase
         $response = $this
             ->post(
                 uri: 'api/games/' . $game->id . '/mods',
-                data: ['name' => 'Lightsaber'],
-                headers: ['X-API-Key' => self::TEST_API_KEY]
+                data: ['name' => 'Lightsaber']
             )
             ->assertStatus(Response::HTTP_CREATED);
         $mod = Mod::find($response->json('id'));
@@ -443,10 +426,7 @@ class ModTest extends TestCase
             ->put(
                 uri: 'api/games/' . $game->id . '/mods/' . $mod->id,
                 data: ['name' => $longName],
-                headers: [
-                    'X-API-Key' => self::TEST_API_KEY,
-                    'Accept' => 'application/json'
-                ]
+                headers: ['Accept' => 'application/json']
             )
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertJsonValidationErrors(['name']);

@@ -2,19 +2,35 @@
 
 namespace Tests;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Laravel\Passport\Passport;
 
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
 
     /**
-     * The test API key used for authentication in tests.
-     * This corresponds to the test user seeded in DatabaseSeeder.
+     * Authenticate as the test user for OAuth2 tests.
+     * This uses Laravel Passport's actingAs() method.
      * 
-     * NOTE: I'm still not 100% sure if this is the best way to handle API keys in tests.
-     * There's likely a more elegant solution that doesn't involve hardcoding values, but
-     * for the purposes of this challenge, I think it's good enough.
+     * @return User The authenticated test user
      */
-    protected const TEST_API_KEY = 'test-api-key-1';
+    protected function authenticateTestUser(): User
+    {
+        $user = User::where('email', 'test@example.com')->first();
+        Passport::actingAs($user);
+        return $user;
+    }
+
+    /**
+     * Clear authentication for unauthenticated test scenarios.
+     */
+    protected function clearAuthentication(): void
+    {
+        // For Passport, we can't easily "forget" the mock authentication within a test
+        // Tests that need unauthenticated requests should simply not call authenticateTestUser()
+        $this->app->forgetInstance('auth');
+        $this->app['auth']->forgetGuards();
+    }
 }

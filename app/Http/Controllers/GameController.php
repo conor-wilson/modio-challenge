@@ -43,7 +43,7 @@ class GameController extends Controller implements GameControllerInterface
      *     path="/api/games",
      *     summary="Get all games",
      *     tags={"Games"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="page_size",
      *         in="query",
@@ -88,7 +88,7 @@ class GameController extends Controller implements GameControllerInterface
      *     path="/api/games",
      *     summary="Create a new game",
      *     tags={"Games"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
@@ -135,7 +135,7 @@ class GameController extends Controller implements GameControllerInterface
      *     path="/api/games/{game}",
      *     summary="Get a specific game",
      *     tags={"Games"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -172,7 +172,7 @@ class GameController extends Controller implements GameControllerInterface
      *     path="/api/games/{game}",
      *     summary="Update a game",
      *     tags={"Games"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
@@ -229,7 +229,7 @@ class GameController extends Controller implements GameControllerInterface
      *     path="/api/games/{game}",
      *     summary="Delete a game",
      *     tags={"Games"},
-     *     security={{"apiKey": {}}},
+     *     security={{"oauth2": {}}},
      *     @OA\Parameter(
      *         name="game",
      *         in="path",
