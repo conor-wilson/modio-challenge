@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $testUser = \App\Models\User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'password'=> 'password123',
         ]);
 
         # Ten random test users
